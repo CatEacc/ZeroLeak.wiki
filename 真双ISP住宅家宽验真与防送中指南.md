@@ -10,13 +10,17 @@ Cloudflare、Google、Meta、TikTok、Stripe、PayPal 这些平台压根不看�
 
 ### 真实名场面：中文“纯净度”网站是怎么把五角大楼查成 VPN 的？
 
-圈里常调侃：*“IP2Location 的数据不对，我打算去 ping0 看看是不是家宽”*、*“不是 ping0 显示的 Cogent 住宅家宽我不要”*。看真实实测：
+Cloudflare、Google、Meta、TikTok、Stripe、PayPal 用的是 MaxMind、IP2Location、自建 BGP/RPKI、RIPE Atlas、RouteViews……而我只相信中文小站看一眼纯净度分数并奉为圭臬。
 
-- **美国国防部 `11.0.0.0/8`（`AS749 DoD`）**：在 `IPFinal` 首次查询给 **97 分 · 显然是本地居民区**；多查几次后，11 项国际黑名单全绿干净，分数却掉成 **78 分**，标出「代理、VPN、滥用记录」，提示 Claude / OpenAI 可能风控——照这算法，过两天特朗普兄弟都得找它买个“纯净静态美国家宽”。
+我的评价是：*“IP2Location 的数据不对，我打算去 ping0 看看是不是家宽”*、*“不看 IPinfo / IP2Location，细品 ping0.cc 和 ippure”* 就很……你们懂吧、*“不是 ping0 显示的 Cogent 住宅家宽我不要”*。看真实实测：
+
+- **美国国防部 `11.0.0.0/8`（`AS749 DoD`）**：在 `IPFinal` 首次查询给 **97 分 · 显然是本地居民区**；多查几次后，11 项国际黑名单全绿干净，分数却掉成 **78 分**，标出「代理、VPN、滥用记录」，机器人直接提示 Claude / OpenAI 可能风控（命中代理 / VPN / Tor）——照这算法，过两天特朗普兄弟都得找它买个“纯净静态美国家宽”。
 
 ![IPFinal 首次查询 11.0.0.0 给出 97 分](https://cateacc.github.io/img/dod-97.webp)
 
-![IPFinal 复查 11.0.0.0 跌至 78 分并标记 VPN](https://cateacc.github.io/img/dod-78.webp)
+![IPFinal 机器人复查 11.0.0.0 跌至 78 分并提示 Claude 风控](https://cateacc.github.io/img/dod-bot-78.webp)
+
+![IPFinal 网页端实测 11 项黑名单全绿却仍被标 VPN](https://cateacc.github.io/img/dod-78.webp)
 
 - **全球一级骨干网 `AS174 Cogent`**：`IP2Location` 明确标为机房/IDC，中文站却拿免费库里的 `Fixed Line ISP` 硬译成“住宅宽带”凑投票，直接标成绿标「住宅宽带 82 分」，正好和市面上拿 Cogent/GTT 骨干网收割 TikTok 新手的商家一唱一和。
 - **真实家庭宽带照样乱标**：澳门用户自家拉的 CTM 家庭宽带（`AS4609`），照样被标成 47% 企业网络与 26.6% 机器人流量。
